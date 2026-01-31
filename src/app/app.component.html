@@ -1,0 +1,10 @@
+<nav class="flex min-h-screen bg-[#f7fafd]">
+
+  <aside *ngIf="!esLogin" ...>
+
+  </aside>
+  <main [class.md\\:ml-72]="!esLogin" class="flex-1 ml-0 p-0 bg-[#f7fafd]">
+    <router-outlet></router-outlet>
+
+  </main>
+</nav>

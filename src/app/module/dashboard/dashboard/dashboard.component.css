@@ -1,0 +1,17 @@
+.dashboard-wrap { padding: 20px; font-family: Arial, sans-serif; color:#111; }
+.header { display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px; }
+.role-switch button { margin-left: 8px; padding:6px 10px; border-radius:6px; border:1px solid #ddd; background:#f7f7f7; cursor:pointer; }
+.role-switch button.active { background:#2563eb; color:white; border-color:#1e40af; }
+.cards { display:flex; gap:12px; margin-bottom: 18px; flex-wrap:wrap; }
+.card { background:white; border:1px solid #eee; padding:14px; border-radius:8px; width:180px; text-align:center; box-shadow:0 1px 4px rgba(0,0,0,0.03); }
+.card .big { font-size:22px; font-weight:700; margin-top:6px; }
+.panel { background:#f8fafc; padding:12px; border-radius:8px; }
+.section-title { margin-top: 12px; margin-bottom:8px; color:#333; }
+.tabla { width:100%; border-collapse:collapse; background:white; border-radius:6px; overflow:hidden; }
+.tabla th, .tabla td { padding:10px; text-align:left; border-bottom:1px solid #f0f0f0; }
+.progress { background:#eee; height:10px; border-radius:6px; width:160px; overflow:hidden; }
+.progress.small { width:120px; height:8px; }
+.bar { height:100%; background: linear-gradient(90deg,#34d399,#06b6d4); }
+.ok { color: green; font-weight:600; }
+.not { color:#b91c1c; font-weight:600; }
+button { padding:6px 10px; border-radius:6px; border:1px solid #ddd; background:#fff; cursor:pointer; }

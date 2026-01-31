@@ -1,0 +1,350 @@
+
+<div class="bg-white rounded-2xl shadow-xl p-6 mb-10">
+
+  <h2 class="text-2xl font-bold text-slate-800 mb-6">
+    📊 Resumen General del Sistema
+  </h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+
+    <!-- Docentes -->
+    <div class="bg-slate-50 rounded-xl p-5 text-center">
+      <p class="text-slate-500 text-sm">Docentes</p>
+      <p class="text-3xl font-bold text-slate-800">
+        {{ resumenGeneral.length }}
+      </p>
+    </div>
+
+    <!-- Productos -->
+    <div class="bg-slate-50 rounded-xl p-5 text-center">
+      <p class="text-slate-500 text-sm">Productos (total)</p>
+      <p class="text-3xl font-bold text-blue-600">
+        {{ totalProductosConEvidencia + totalProductosFirmados }}
+      </p>
+    </div>
+
+    <!-- Capacitaciones -->
+    <div class="bg-slate-50 rounded-xl p-5 text-center">
+      <p class="text-slate-500 text-sm">Capacitaciones (total)</p>
+      <p class="text-3xl font-bold text-indigo-600">
+        {{ totalCapacitacionesConEvidencia + totalCapacitacionesFirmadas }}
+      </p>
+    </div>
+
+    <div class="bg-slate-50 rounded-xl p-5 text-center">
+      <p class="text-slate-500 text-sm">Avance promedio</p>
+      <p class="text-3xl fontd-bold text-green-600">
+        {{ promedioProgreso }}%
+      </p>
+    </div>
+
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+    <div>
+      <h3 class="font-semibold text-slate-700 mb-3">
+        📦 Estado global de productos
+      </h3>
+
+      <div class="space-y-3 text-sm">
+        <p>Pendientes: <strong>
+          {{ totalPendientesProductos }}
+        </strong></p>
+
+        <p>Con evidencia: <strong>
+          {{ totalProductosConEvidencia }}
+        </strong></p>
+
+        <p>Firmados: <strong>
+          {{ totalProductosFirmados }}
+        </strong></p>
+      </div>
+
+      <div class="mt-3 w-full bg-slate-200 h-3 rounded-full">
+        <div class="bg-green-500 h-3 rounded-full w-2/3"></div>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-semibold text-slate-700 mb-3">
+        🎓 Estado global de capacitaciones
+      </h3>
+
+      <div class="space-y-3 text-sm">
+        <p>Pendientes: <strong>
+          {{ totalPendientesCapacitaciones }}
+        </strong></p>
+
+        <p>Con evidencia: <strong>
+          {{ totalCapacitacionesConEvidencia }}
+        </strong></p>
+
+        <p>Firmadas: <strong>
+          {{ totalCapacitacionesFirmadas }}
+        </strong></p>
+      </div>
+
+      <div class="mt-3 w-full bg-slate-200 h-3 rounded-full">
+        <div class="bg-blue-500 h-3 rounded-full w-1/2"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="p-6 bg-slate-100 min-h-screen">
+
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-800">Dashboard Académico</h1>
+      <p class="text-slate-500">
+        Seguimiento de productos y capacitaciones
+      </p>
+    </div>
+
+    <button
+      (click)="cambiarRol()"
+      class="mt-4 md:mt-0 px-6 py-2 rounded-xl text-white font-semibold
+             bg-gradient-to-r from-blue-700 to-blue-500 hover:opacity-90 shadow-lg"
+    >
+      Rol actual: {{ rol }}
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="flex justify-center items-center h-40">
+    <div class="animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent"></div>
+  </div>
+
+  <div *ngIf="errorMsg" class="bg-red-100 text-red-700 p-4 rounded-xl">
+    {{ errorMsg }}
+  </div>
+
+  <div *ngIf="!loading && !errorMsg">
+    <div class="flex justify-end mb-4">
+      <button (click)="descargarExcel()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded shadow">
+        Descargar Excel
+
+      </button>
+    </div>
+
+    <!-- SOLO EL ROL DESTINATARIO VE LOS DOCUMENTOS QUE DEBE FIRMAR (INVESTIGADOR)  SE TIENE CADA UNO SU ROL USAR LA LOGICA NO OLVIDAR-->
+    <ng-container *ngIf="rol === 'Investigador'">
+      <div *ngIf="getEnviosParaFirmarUsuario().length === 0" class="text-center text-slate-500 py-8">
+        No tienes documentos pendientes de firma.
+      </div>
+      <div *ngFor="let item of getEnviosParaFirmarUsuario()" class="bg-white rounded-2xl shadow-lg p-6 mt-10 hover:shadow-xl transition">
+        <div class="flex gap-3 mt-4">
+          <button class="px-3 py-1 bg-blue-600 text-white rounded"
+                  (click)="onDescargarFormulario(item.envio_id)">
+            Descargar formulario (PDF)
+          </button>
+          <label class="px-3 py-1 bg-green-600 text-white rounded cursor-pointer">
+            Subir firmado
+            <input type="file" hidden accept="application/pdf" (change)="onSubirFirmado($event, item.envio_id)">
+          </label>
+        </div>
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">
+              {{ item.nombre }}
+            </h2>
+            <p class="text-slate-500 text-sm">{{ item.correo }}</p>
+            <p class="text-sm mt-1">
+              <span class="font-semibold">Plantilla:</span>
+              {{ item.nombre_plantilla }}
+            </p>
+          </div>
+          <div class="mt-4 lg:mt-0 text-right">
+            <span class="px-4 py-1 rounded-full text-sm font-semibold bg-yellow-100 text-yellow-700">
+                {{ item.estado_envio | uppercase }}
+            </span>
+            <p class="text-sm text-slate-500 mt-2">
+              Fecha límite:
+              <span class="font-semibold">
+                {{ item.fecha_limite | date:'dd/MM/yyyy' }}
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- GESTORA_TRANSFERENCIA: ver solo los documentos que debe firmar, igual que Investigador -->
+    <ng-container *ngIf="rol === 'Gestora_transferencia'">
+      <div *ngIf="getEnviosParaFirmarUsuario().length === 0" class="text-center text-slate-500 py-8">
+        No tienes documentos pendientes de firma.
+      </div>
+      <div *ngFor="let item of getEnviosParaFirmarUsuario()" class="bg-white rounded-2xl shadow-lg p-6 mt-10 hover:shadow-xl transition">
+        <div class="flex gap-3 mt-4">
+          <button class="px-3 py-1 bg-blue-600 text-white rounded"
+                  (click)="onDescargarFormulario(item.envio_id)">
+            Descargar formulario (PDF)
+          </button>
+          <label class="px-3 py-1 bg-green-600 text-white rounded cursor-pointer">
+            Subir firmado
+            <input type="file" hidden accept="application/pdf" (change)="onSubirFirmado($event, item.envio_id)">
+          </label>
+        </div>
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">
+              {{ item.nombre }}
+            </h2>
+            <p class="text-slate-500 text-sm">{{ item.correo }}</p>
+            <p class="text-sm mt-1">
+              <span class="font-semibold">Plantilla:</span>
+              {{ item.nombre_plantilla }}
+            </p>
+          </div>
+          <div class="mt-4 lg:mt-0 text-right">
+            <span class="px-4 py-1 rounded-full text-sm font-semibold bg-yellow-100 text-yellow-700">
+              {{ item.estado_envio | uppercase }}
+            </span>
+            <p class="text-sm text-slate-500 mt-2">
+              Fecha límite:
+              <span class="font-semibold">
+                {{ item.fecha_limite | date:'dd/MM/yyyy' }}
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+
+    <!-- GESTORA: puede asignar el rol firmante y ver todos los documentos -->
+    <ng-container *ngIf="rol === 'Gestora'">
+      <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <input type="text" [(ngModel)]="filtroListado" (ngModelChange)="onFiltroListadoChange()" placeholder="Buscar por nombre, correo, tipo o estado..." class="border border-slate-300 rounded-lg px-4 py-2 w-full md:w-96 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full bg-white rounded-xl shadow-xl border border-slate-200">
+          <thead class="bg-slate-50 border-b border-slate-200">
+            <tr>
+              <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Tipo</th>
+              <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Nombre</th>
+              <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Correo</th>
+              <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Plantilla</th>
+              <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Estado</th>
+              <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Fecha límite</th>
+              <th class="px-4 py-3 text-center text-xs font-bold text-slate-600 uppercase tracking-wider">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let item of getPaginaActual()">
+              <tr class="hover:bg-slate-100 transition border-b border-slate-100">
+                <td class="px-4 py-3">
+                  <span *ngIf="item.tipo === 'capacitacion'" class="px-2 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-semibold">Capacitación</span>
+                  <span *ngIf="item.tipo === 'producto'" class="px-2 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold">Publicación</span>
+                  <span *ngIf="!item.tipo" class="px-2 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-semibold">-</span>
+                </td>
+                <td class="px-4 py-3 font-medium text-slate-800">{{ item.nombre }}</td>
+                <td class="px-4 py-3 text-slate-600">{{ item.correo }}</td>
+                <td class="px-4 py-3 text-slate-600">{{ item.nombre_plantilla }}</td>
+                <td class="px-4 py-3">
+                  <span class="px-2 py-1 rounded-full text-xs font-semibold"
+                    [ngClass]="{
+                      'bg-yellow-100 text-yellow-700': item.estado_envio === 'borrador',
+                      'bg-green-100 text-green-700': item.estado_envio === 'enviado',
+                      'bg-blue-100 text-blue-700': item.estado_envio === 'esperando_firmas',
+                      'bg-gray-200 text-gray-700': !item.estado_envio
+                    }">
+                    {{ item.estado_envio ? (item.estado_envio | uppercase) : 'SIN ESTADO' }}
+                  </span>
+                </td>
+                <td class="px-4 py-3 text-slate-600">{{ item.fecha_limite | date:'dd/MM/yyyy' }}</td>
+                <td class="px-4 py-3 text-center">
+                  <div class="flex flex-wrap gap-2 justify-center">
+                    <button class="btn btn-primary text-xs" (click)="onDescargarFormulario(item.envio_id)" title="Descargar formulario PDF">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" /></svg>
+                    </button>
+                    <button class="btn btn-secondary text-xs" (click)="onDescargarFormularioCapacitacion(item.envio_id)" title="Descargar formato de capacitación PDF">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" /></svg>
+                    </button>
+                    <label *ngIf="item.estado_envio === 'esperando_firmas'" class="btn btn-success text-xs cursor-pointer" title="Subir PDF firmado">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" /></svg>
+                      <input type="file" hidden accept="application/pdf" (change)="onSubirFirmado($event, item.envio_id)">
+                    </label>
+                    <button class="btn btn-danger text-xs" (click)="devolviendoId = item.envio_id" title="Devolver al docente">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h7V3m0 0l11 11-4 4a2 2 0 01-2.83 0l-7.17-7.17a2 2 0 010-2.83l4-4z" /></svg>
+                    </button>
+                    <!-- Botones de firma y flujo por formato -->
+                    <div class="flex flex-col gap-1 mt-2">
+                      <span class="text-xs font-semibold">Firmar Formato 2:</span>
+                      <div class="flex items-center gap-2">
+                        <select [(ngModel)]="item.destinatarioRol2" class="border rounded px-1 py-0.5 text-xs">
+                          <option [ngValue]="null">Selecciona rol</option>
+                          <option [ngValue]="'Investigador'">Investigador</option>
+                          <option [ngValue]="'Gestora_transferencia'">Gestora_transferencia</option>
+                        </select>
+                        <button class="btn btn-ghost text-xs" [disabled]!="!item.destinatarioRol2" (click)="enviarAFirma(item.envio_id, item.destinatarioRol2, 2)" title="Enviar a firma">Enviar a firma</button>
+                      </div>
+                      <button class="btn btn-success text-xs" (click)="firmarComoGestora(item.envio_id, 2)" title="Firmar como Gestora_transferencia">Firmar como Gestora</button>
+                      <span *ngIf="item.firmadoFormato2">Firmado por: {{ item.firmadoFormato2 }}</span>
+                    </div>
+                    <div class="flex flex-col gap-1 mt-2">
+                      <span class="text-xs font-semibold">Firmar Formato 3:</span>
+                      <div class="flex items-center gap-2">
+                        <select [(ngModel)]="item.destinatarioRol3" class="border rounded px-1 py-0.5 text-xs">
+                          <option [ngValue]="null">Selecciona rol</option>
+                          <option [ngValue]="'Investigador'">Investigador</option>
+                          <option [ngValue]="'Gestora_transferencia'">Gestora_transferencia</option>
+                        </select>
+                        <button class="btn btn-ghost text-xs" [disabled]!="!item.destinatarioRol3" (click)="enviarAFirma(item.envio_id, item.destinatarioRol3, 3)" title="Enviar a firma">Enviar a firma</button>
+                      </div>
+                      <button class="btn btn-success text-xs" (click)="firmarComoGestora(item.envio_id, 3)" title="Firmar como Gestora_transferencia">Firmar como Gestora</button>
+                      <span *ngIf="item.firmadoFormato3">Firmado por: {{ item.firmadoFormato3 }}</span>
+                    </div>
+
+                    <div *ngIf="item.firmadoFormato2 || item.firmadoFormato3" class="flex flex-col gap-1 mt-2 border-t pt-2">
+                      <span class="text-xs font-semibold">Decano:</span>
+                      <button class="btn btn-primary text-xs" (click)="descargarParaDecano(item.envio_id)">Descargar firmado</button>
+                      <label class="btn btn-success text-xs cursor-pointer mt-1">Subir firmado Decano
+                        <input type="file" hidden accept="application/pdf" (change)="subirFirmadoDecano($event, item.envio_id)">
+                      </label>
+                      <span *ngIf="item.firmadoDecano">Firmado por Decano</span>
+                    </div>
+
+                    <div *ngIf="item.firmadoDecano" class="flex flex-col gap-1 mt-2 border-t pt-2">
+                      <button class="btn btn-info text-xs" (click)="enviarADocenteFinal(item.envio_id)">Enviar al Docente</button>
+                      <span *ngIf="item.enviadoDocente">Enviado al docente</span>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr *ngIf="devolviendoId === item.envio_id" class="bg-slate-50">
+                <td colspan="7" class="px-4 py-3">
+                  <textarea [(ngModel)]="observacionDevolucion" rows="2" placeholder="Observación para el docente..." class="border rounded p-2 w-full"></textarea>
+                  <div class="flex gap-2 mt-2">
+                    <button class="bg-red-700 text-white px-2 py-1 rounded" (click)="devolverAFormatoDocente(item.envio_id)">Confirmar devolución</button>
+                    <button class="bg-gray-400 text-white px-2 py-1 rounded" (click)="devolviendoId = null; observacionDevolucion = ''">Cancelar</button>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="getFiltrados().length === 0" class="text-center text-slate-500 py-8">
+        No se encontraron resultados para el filtro ingresado.
+      </div>
+      <!-- Paginador se tiene que memjorar ya que pide con mas filtros la ing-->
+      <div *ngIf="getFiltrados().length > 0 && totalPaginas > 1" class="flex justify-center mt-8">
+        <nav class="flex gap-2">
+          <button (click)="cambiarPagina(paginaActual-1)" [disabled]="paginaActual === 1"
+            class="px-3 py-1 rounded-lg font-semibold shadow border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-50">Anterior</button>
+          <ng-container *ngFor="let p of [].constructor(totalPaginas); let i = index">
+            <button (click)="cambiarPagina(i+1)"
+              class="px-3 py-1 rounded-lg font-semibold shadow border border-slate-300"
+              [ngClass]="paginaActual === (i+1) ? 'bg-blue-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-100'">
+              {{ i+1 }}
+            </button>
+          </ng-container>
+          <button (click)="cambiarPagina(paginaActual+1)" [disabled]="paginaActual === totalPaginas"
+            class="px-3 py-1 rounded-lg font-semibold shadow border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-50">Siguiente</button>
+        </nav>
+      </div>
+    </ng-container>
+
+

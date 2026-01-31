@@ -1,0 +1,104 @@
+
+
+
+
+<nav class="flex min-h-screen bg-[#f7fafd]">
+
+  <button
+    *ngIf="!esLogin"
+    class="md:hidden m-4 p-2 rounded-full bg-white border border-blue-100 shadow-lg text-blue-800 hover:bg-blue-50 transition"
+    aria-label="Abrir menú"
+    (click)="toggle()"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
+
+
+  <aside
+    *ngIf="!esLogin"
+    class="fixed inset-y-4 left-4 w-64 bg-white/80 backdrop-blur-lg shadow-2xl z-30 rounded-2xl border border-blue-100 transition-transform duration-200 md:translate-x-0"
+    [class.-translate-x-full]="!isOpen && isMobile"
+  >
+    <div class="h-full flex flex-col">
+     
+      <div class="px-8 py-8 flex flex-col items-center gap-2 border-b border-blue-100">
+        <img
+          src="assets/img/logo.png"
+          alt="Universidad de Guayaquil"
+          class="w-16 h-16 rounded-full border-4 border-blue-200 shadow-lg object-cover mb-1"
+        />
+        <h1 class="text-lg font-bold text-blue-900 tracking-tight">UG Formatos</h1>
+        <p class="text-xs text-blue-500">Universidad de Guayaquil</p>
+      </div>
+
+     
+      <ul class="p-5 flex-1 overflow-auto space-y-2">
+        <li *ngFor="let item of navItems">
+        
+          <a *ngIf="!item.children"
+             [routerLink]="item.route"
+             routerLinkActive="nav-active"
+             [routerLinkActiveOptions]="{ exact: true }"
+             class="flex items-center gap-3 px-3 py-2 rounded-xl cursor-pointer font-medium text-blue-900 hover:bg-blue-50 hover:text-blue-700 transition group">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-blue-50 text-blue-700 group-hover:bg-blue-100">
+              <svg *ngIf="item.icon === 'dashboard'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm10 8h8v-6h-8v6zm0-8h8V3h-8v10zm-10 8h8v-6H3v6z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg *ngIf="item.icon === 'capacitacion'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3L2 9l10 6 10-6-10-6zm0 13v5m-7-7v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg *ngIf="item.icon === 'productos'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16" rx="2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 8h8M8 12h8M8 16h4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg *ngIf="item.icon === 'configuracion'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M19.4 13c.04-.32.06-.65.06-.99s-.02-.67-.06-.99l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.6-.22l-2.49 1a7.03 7.03 0 0 0-1.7-.99l-.38-2.65A.5.5 0 0 0 14 2h-4a.5.5 0 0 0-.5.42l-.38 2.65a7.03 7.03 0 0 0-1.7.99l-2.49-1a.5.5 0 0 0-.6.22l-2 3.46a.5.5 0 0 0 .12.64L4.6 11c-.04.32-.06.65-.06.99s.02.67.06.99l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46a.5.5 0 0 0 .6.22l2.49-1c.53.38 1.1.71 1.7.99l.38 2.65A.5.5 0 0 0 10 22h4a.5.5 0 0 0 .5-.42l.38-2.65c.6-.28 1.17-.61 1.7-.99l2.49 1a.5.5 0 0 0 .6-.22l2-3.46a.5.5 0 0 0-.12-.64L19.4 13zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+
+            </span>
+            <span class="flex-1">{{ item.label }}</span>
+          </a>
+
+          
+          <div *ngIf="item.children">
+            <details class="group">
+              <summary class="flex items-center gap-3 px-3 py-2 rounded-xl cursor-pointer font-medium text-blue-900 hover:bg-blue-50 hover:text-blue-700">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-blue-50 text-blue-700 group-hover:bg-blue-100">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 7h18v10H3z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="flex-1">{{ item.label }}</span>
+                <span class="ml-auto text-xs text-blue-400 group-open:rotate-180 transition-transform">▾</span>
+              </summary>
+              <ul class="pl-8 mt-1 space-y-1">
+                <li *ngFor="let child of item.children">
+                  <a [routerLink]="child.route"
+                     routerLinkActive="font-semibold text-blue-700 bg-blue-50"
+                     class="block px-3 py-2 rounded-lg text-sm text-blue-700 hover:bg-blue-100 hover:text-blue-900">
+                    {{ child.label }}
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </div>
+        </li>
+      </ul>
+
+      
+      <div class="p-5 border-t border-blue-100">
+        <button class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white border border-red-100 text-red-600 hover:bg-red-50 font-semibold transition" (click)="close()">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 16l4-4m0 0l-4-4m4 4H7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main
+    class="flex-1 ml-0"
+    [ngClass]="{
+      'md:ml-72 bg-[#f7fafd] p-6': !esLogin,
+      'bg-transparent p-0 min-h-screen w-full flex': esLogin
+    }"
+  >
+   <router-outlet></router-outlet>
+
+  </main>
+</nav>

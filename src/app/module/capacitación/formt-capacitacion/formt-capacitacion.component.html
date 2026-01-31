@@ -1,0 +1,350 @@
+<div class="min-h-screen flex items-center justify-center bg-[#f7fafd]">
+  <div class="w-full max-w-2xl bg-white/80 backdrop-blur-lg shadow-2xl rounded-2xl border border-blue-100 p-8">
+    <h2 class="text-3xl font-bold text-blue-900 mb-6 text-center tracking-tight">CAPACITACIÓN DOCENTE</h2>
+
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+
+      <div class="mb-4">
+        <label class="block text-sm font-medium text-blue-900">Docente:</label>
+        <div class="text-lg font-semibold text-blue-700">
+          {{ (nombreDocente && apellidoDocente) ? (nombreDocente + ' ' + apellidoDocente) : 'Cargando...' }}
+        </div>
+      </div>
+
+      <div class="mb-4 flex flex-col items-center">
+        <label class="block text-sm font-medium text-blue-900 text-center">Período Académico:</label>
+        <div class="text-lg font-semibold text-blue-700 text-center">CI 2025-2026</div>
+      </div>
+
+      <div class="mb-6 flex flex-col items-center justify-center">
+        <label class="block text-lg font-bold text-blue-900 mb-2">Fondo de tiempo para capacitación docente</label>
+        <div class="flex flex-col sm:flex-row gap-4 items-center">
+          <div class="flex flex-col items-center">
+            <label class="block text-sm font-medium text-blue-900 mb-1">Horas</label>
+            <select formControlName="horas_capacitacion" class="border rounded px-3 py-2 min-w-[80px]">
+              <option value="" disabled selected>Selecciona</option>
+              <option *ngFor="let h of horasCapacitacion" [value]="h">{{ h }} horas</option>
+            </select>
+          </div>
+          <div class="flex flex-col items-center">
+            <label class="block text-sm font-medium text-blue-900 mb-1">Tipo de Profesor</label>
+            <select formControlName="tipo_profesor" class="border rounded px-3 py-2 min-w-[180px]">
+              <option value="" disabled selected>Selecciona</option>
+              <option value="titular">Profesor Titular</option>
+              <option value="asociado">Profesor Asociado</option>
+              <option value="auxiliar">Profesor Auxiliar</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="mb-6 flex justify-center">
+        <div class="flex gap-12 bg-white border border-blue-100 rounded-2xl px-10 py-6 shadow-md items-center w-full max-w-xl">
+          <div class="flex flex-col items-center w-1/2">
+            <label class="block text-sm font-semibold text-blue-900 mb-2">PERIODO DESDE</label>
+            <div class="border border-blue-300 rounded-lg px-4 py-2 w-full text-base bg-gray-100 text-gray-700 text-center">{{ periodoDesde || 'Cargando...' }}</div>
+          </div>
+          <div class="flex flex-col items-center w-1/2">
+            <label class="block text-sm font-semibold text-blue-900 mb-2">PERIODO HASTA</label>
+            <div class="border border-blue-300 rounded-lg px-4 py-2 w-full text-base bg-gray-100 text-gray-700 text-center">{{ periodoHasta || 'Cargando...' }}</div>
+          </div>
+        </div>
+      </div>
+
+<div class="mb-6">
+  <label class="block text-sm font-semibold text-blue-900 mb-3">
+    Dedicación:
+  </label>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    
+    <label
+      class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer
+             bg-white shadow-sm hover:shadow-md transition
+             has-[:checked]:border-blue-600
+             has-[:checked]:bg-blue-50"
+    >
+      <input
+        type="checkbox"
+        name="dedicacion"
+        value="TC"
+        class="hidden peer"
+      />
+      <span
+        class="w-5 h-5 flex items-center justify-center rounded-md border
+               peer-checked:bg-blue-600 peer-checked:border-blue-600"
+      >
+        <svg
+          class="w-3 h-3 text-white hidden peer-checked:block"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </span>
+      <div>
+        <p class="text-sm font-semibold text-blue-900">TC</p>
+        <p class="text-xs text-blue-500">Tiempo Completo</p>
+      </div>
+    </label>
+
+    <label
+      class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer
+             bg-white shadow-sm hover:shadow-md transition
+             has-[:checked]:border-blue-600
+             has-[:checked]:bg-blue-50"
+    >
+      <input
+        type="checkbox"
+        name="dedicacion"
+        value="MT"
+        class="hidden peer"
+      />
+      <span
+        class="w-5 h-5 flex items-center justify-center rounded-md border
+               peer-checked:bg-blue-600 peer-checked:border-blue-600"
+      >
+        <svg
+          class="w-3 h-3 text-white hidden peer-checked:block"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </span>
+      <div>
+        <p class="text-sm font-semibold text-blue-900">MT</p>
+        <p class="text-xs text-blue-500">Medio Tiempo</p>
+      </div>
+    </label>
+
+    <label
+      class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer
+             bg-white shadow-sm hover:shadow-md transition
+             has-[:checked]:border-blue-600
+             has-[:checked]:bg-blue-50"
+    >
+      <input
+        type="checkbox"
+        name="dedicacion"
+        value="TP"
+        class="hidden peer"
+      />
+      <span
+        class="w-5 h-5 flex items-center justify-center rounded-md border
+               peer-checked:bg-blue-600 peer-checked:border-blue-600"
+      >
+        <svg
+          class="w-3 h-3 text-white hidden peer-checked:block"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </span>
+      <div>
+        <p class="text-sm font-semibold text-blue-900">TP</p>
+        <p class="text-xs text-blue-500">Tiempo Parcial</p>
+      </div>
+    </label>
+
+  </div>
+</div>
+
+
+      <div>
+        <!-- <label class="block text-sm font-semibold mb-1 text-blue-900">Envio ID</label>
+
+         <input
+          type="text"
+          formControlName="envio_id"
+          class="w-full border rounded px-3 py-2"
+          placeholder="ID de envío"
+        />  -->
+
+
+    <!-- <p
+      *ngIf="
+        form.get('envio_id')?.touched &&
+        form.get('envio_id')?.invalid
+      "
+      class="text-sm text-red-600 mt-1"
+    >
+      Este campo es obligatorio.
+    </p> -->
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium mb-1">Tipo de capacitación</label>
+    <select
+      formControlName="tipo_capacitacion"
+      class="w-full border rounded px-3 py-2"
+      required
+    >
+      <option value="" disabled selected hidden>-- Selecciona un tipo --</option>
+      <option *ngFor="let t of tipos" [value]="t.value">
+        {{ t.label }}
+      </option>
+    </select>
+    <p
+      *ngIf="
+        form.get('tipo_capacitacion')?.touched &&
+        form.get('tipo_capacitacion')?.invalid
+      "
+      class="text-sm text-red-600 mt-1"
+    >
+      Selecciona un tipo de capacitación.
+    </p>
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium mb-1">Opción de certificado</label>
+    <select
+      formControlName="opcion_capacitacion"
+      class="w-full border rounded px-3 py-2"
+    >
+      <option value="" disabled>-- Selecciona una opción --</option>
+      <option *ngFor="let o of opciones" [value]="o.value">
+        {{ o.label }}
+      </option>
+    </select>
+    <p
+      *ngIf="
+        form.get('opcion_capacitacion')?.touched &&
+        form.get('opcion_capacitacion')?.invalid
+      "
+      class="text-sm text-red-600 mt-1"
+    >
+      Selecciona una opción de certificado.
+    </p>
+  </div>
+
+  <!-- <div>
+    <label class="block text-sm font-medium mb-1">
+      Porcentaje certificado (%)
+    </label>
+
+    <input
+      type="number"
+      formControlName="porcentaje_certificado"
+      min="0"
+      max="100"
+      class="w-32 border rounded px-3 py-2"
+      placeholder="Ej: 80"
+    />
+
+    <p
+      *ngIf="
+        form.get('porcentaje_certificado')?.touched &&
+        form.get('porcentaje_certificado')?.invalid
+      "
+      class="text-sm text-red-600 mt-1"
+    >
+      Debe ser un valor entre 0 y 100.
+    </p>
+  </div> -->
+
+  <div>
+    <label class="block text-sm font-medium mb-1">Observaciones</label>
+    <textarea
+      formControlName="observaciones"
+      rows="3"
+      class="w-full border rounded px-3 py-2"
+      placeholder="Opcional"
+    ></textarea>
+  </div>
+  
+
+  <div class="mb-4">
+    <label class="block text-sm font-medium mb-1">Enlace de OneDrive</label>
+    <div class="relative w-full flex items-center">
+      <span class="mr-2 text-blue-700">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M17.657 16.657A8 8 0 1 0 7.05 6.05a6 6 0 1 1 8.486 8.486z"/>
+        </svg>
+      </span>
+      <input
+        type="url"
+        formControlName="enlace_onedrive"
+        placeholder="Pega aquí el enlace de OneDrive"
+        class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+    </div>
+    <p class="text-xs text-gray-400 mt-1">Pega el enlace compartido de tu archivo en OneDrive</p>
+    <p *ngIf="form.get('enlace_onedrive')?.touched && form.get('enlace_onedrive')?.invalid" class="text-xs text-red-600 mt-1">
+      Debes ingresar un enlace válido de <b>OneDrive</b> o <b>Google Drive/Docs</b>.<br>
+      Ejemplo: https://onedrive.live.com/... o https://drive.google.com/... o https://docs.google.com/...
+    </p>
+  </div>
+
+
+
+
+  <div class="flex flex-col gap-4 mt-6">
+    <div class="flex gap-3">
+      <button
+        type="submit"
+        class="px-4 py-2 bg-blue-600 text-white rounded disabled:opacity-60"
+      >
+        {{ submitting ? 'Enviando...' : 'Enviar registro' }}
+      </button>
+      <button
+        type="button"
+        (click)="resetForm()"
+        class="px-4 py-2 border rounded"
+      >
+        Limpiar
+      </button>
+    </div>
+
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-4 text-blue-900 text-sm">
+      <b>¿Cómo completar el proceso?</b><br>
+      1. Llena el formulario y guarda tus datos.<br>
+      2. Descarga el formato de capacitación generado.<br>
+      3. Firma el documento (digital o manuscrito).<br>
+      4. Sube aquí el PDF firmado para finalizar tu registro.
+    </div>
+
+    <div class="flex gap-3 mt-4">
+      <button type="button" class="px-4 py-2 bg-green-600 text-white rounded shadow hover:bg-green-700 transition-colors" (click)="descargarFormatoCapacitacion()">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+        </svg>
+        Descargar formato PDF
+      </button>
+      <label class="px-4 py-2 bg-indigo-600 text-white rounded shadow hover:bg-indigo-700 transition-colors cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+        </svg>
+        Subir PDF firmado
+        <input type="file" hidden accept="application/pdf" (change)="onSubirFirmado($event)">
+      </label>
+    </div>
+  </div>
+
+  <!-- Firmas -->
+  <!-- <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="flex flex-col items-center">
+      <span class="block text-sm font-medium text-blue-900 mb-2">Firma del Docente</span>
+      <div class="w-56 h-16 border-b-2 border-blue-400 mb-1"></div>
+      <span class="text-xs text-gray-500">{{ (nombreDocente && apellidoDocente) ? (nombreDocente + ' ' + apellidoDocente) : 'Docente' }}</span>
+    </div>
+    <div class="flex flex-col items-center">
+      <span class="block text-sm font-medium text-blue-900 mb-2">Revisado por (Gestor)</span>
+      <div class="w-56 h-16 border-b-2 border-blue-400 mb-1"></div>
+      <span class="text-xs text-gray-500">Gestor</span>
+    </div>
+  </div> -->
+
+</form>
+
+  </div>
+</div>
